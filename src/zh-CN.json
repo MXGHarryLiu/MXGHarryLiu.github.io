@@ -5,7 +5,7 @@
         "highlight1": "探索世界",
         "highlight2": "品味生活",
         "highlight3": "讲述轶事",
-        "intro": "<br>欢迎！这是我的第一个个人网站！<br> 我正在成为生物科技数据工程师的成长道路上。"
+        "intro": "<br><em>数据塑造智能。</em><br> 以生物科技数据工程师的视角。"
     },
     "bio": {
         "title": "简介",
@@ -533,7 +533,7 @@
         "brand": "刘卓和",
         "follow": "敬请关注",
         "lastUpdated": "上次更新",
-        "copyright": "版权所有 &copy; 2016 - 2026 刘卓和",
+        "copyright": "版权所有 &copy; 2016 - 2027 刘卓和",
         "poweredBy": "由以下技术支持"
     }
 }

@@ -5,7 +5,7 @@
         "highlight1": "A world to explore",
         "highlight2": "A life to live",
         "highlight3": "A tale to tell",
-        "intro": "<br>Welcome! This is my first ever personal website! <br> I'm on the path of being a biotechnology data engineer. <br>"
+        "intro": "<br><em>Data shapes intelligence.</em> <br> Through the lens of a biotechnology data engineer. <br>"
     },
     "bio": {
         "title": "Bio",
@@ -533,7 +533,7 @@
         "brand": "Zhuohe Liu",
         "follow": "Please follow me on: ",
         "lastUpdated": "Last updated",
-        "copyright": "Copyright &copy; 2016 - 2026 Zhuohe Liu",
+        "copyright": "Copyright &copy; 2016 - 2027 Zhuohe Liu",
         "poweredBy": "Powered by"
     }
 }
