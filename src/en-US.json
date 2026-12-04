@@ -413,7 +413,6 @@
             "profile-s.jpg": "A life to live",
             "tale-s.jpg": "A tale to tell",
             "20220916 Zhuohe Liu.jpg": "Zhuohe Liu profile picture",
-            "2-panorama-of-rice-university-academic-quad-houston-texas-silvio-ligutti.jpg": "Rice Panorama (&copy; www.collegepond.com/rice-university/)",
             "education": {
                 "stpierrelab.png": "Spent my Ph.D. in St-Pierre Lab",
                 "umich-s.jpg": "Me at University of Michigan Central Campus, the Diag",
@@ -533,7 +532,6 @@
         "brand": "Zhuohe Liu",
         "follow": "Please follow me on: ",
         "lastUpdated": "Last updated",
-        "copyright": "Copyright &copy; 2016 - 2027 Zhuohe Liu",
-        "poweredBy": "Powered by"
+        "copyright": "Copyright &copy; 2016 - 2027 Zhuohe Liu"
     }
 }
