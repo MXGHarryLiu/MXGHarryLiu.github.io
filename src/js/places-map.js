@@ -53,6 +53,11 @@
         var csvUrl = opts.csvUrl || "data/map.csv";
         var onPlaceClick = opts.onPlaceClick;
 
+        // d3 v7 returns a promise from d3.csv; keep the old (error, rows) callback shape.
+        function loadCsv(url, cb) {
+            d3.csv(url).then(function (rows) { cb(null, rows); }, function (err) { cb(err || new Error("csv load failed")); });
+        }
+
         if (!window.d3 || !window.Plotly) return null;
 
         var mapDiv = document.getElementById(mapId);
@@ -125,7 +130,7 @@
         };
         window.placeMapSync = api;
 
-        d3.csv(csvUrl, function (err, rows) {
+        loadCsv(csvUrl, function (err, rows) {
             if (err || !rows || !rows.length) return;
 
             rows.forEach(function (row, idx) {
@@ -164,7 +169,8 @@
             function applyLocalizedLegendNames() {
                 types.forEach(function (type, idx) {
                     try {
-                        var restyleResult = Plotly.restyle(mapId, { name: getLocalizedLegendName(type) }, [idx]);
+                        var labels = rows.filter(function (row) { return row.type === type; }).map(getRowLabel);
+                        var restyleResult = Plotly.restyle(mapId, { name: getLocalizedLegendName(type), text: [labels] }, [idx]);
                         if (restyleResult && typeof restyleResult.catch === "function") {
                             restyleResult.catch(function () {
                                 queueLegendUpdate();
@@ -583,10 +589,6 @@
             document.addEventListener(window.I18N_READY_EVENT || "i18n-ready", function () {
                 scheduleLegendApply();
                 scheduleControlLocalization();
-                types.forEach(function (type, traceIdx) {
-                    var rowsFiltered = rows.filter(function (row) { return row.type === type; });
-                    try { Plotly.restyle(mapId, { text: [rowsFiltered.map(getRowLabel)] }, [traceIdx]); } catch (e) {}
-                });
             });
             document.addEventListener("theme-change", function () {
                 scheduleThemeApply();

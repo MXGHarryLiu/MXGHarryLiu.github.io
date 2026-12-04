@@ -1,4 +1,9 @@
 (function () {
+    // d3 v7 returns a promise from d3.csv; keep the old (error, rows) callback shape.
+    function loadCsv(url, cb) {
+        d3.csv(url).then(function (rows) { cb(null, rows); }, function (err) { cb(err || new Error("csv load failed")); });
+    }
+
     var DEFAULT_WORKSPACE_DATA_URL = "data/workspace-cloud.csv";
 
     var CATEGORY_COLORS = {
@@ -114,7 +119,7 @@
     }
 
     function loadWorkspaceWords(url, onLoaded) {
-        d3.csv(url, function (error, rows) {
+        loadCsv(url, function (error, rows) {
             if (error) {
                 onLoaded([]);
                 return;
@@ -200,7 +205,7 @@
                 return "translate(" + d.x + "," + d.y + ")rotate(" + d.rotate + ")";
             })
             .text(function (d) { return d.text; })
-            .on("click", function (d) {
+            .on("click", function (event, d) {
                 if (typeof onFirstInteraction === "function") {
                     onFirstInteraction();
                 }
